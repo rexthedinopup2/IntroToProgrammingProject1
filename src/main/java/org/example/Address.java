@@ -8,6 +8,6 @@ public class Address {
     private String postalCode;
 
     public enum Province {
-        QC,ON, NS, NB, MB, BC, PEI, SK, AB, NL
+        QC, ON, NS, NB, MB, BC, PEI, SK, AB, NL
     }
 }
