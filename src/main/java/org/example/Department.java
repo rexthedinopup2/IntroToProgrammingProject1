@@ -11,5 +11,13 @@ import lombok.Setter;
 public class Department {
     private String departmentId;
     private String departmentName;
-    private static int nextId;
+    private static int nextId++;
+
+    public static boolean isDepartmentNameValid(String departmentName) {
+        if (departmentName == null) || departmentName.isBlank(){
+            return false;
+        }
+        return true;
+
+    }
 }

@@ -8,4 +8,6 @@ public class Assignment {
     private double weight;
     private ArrayList<Integer> scores;
     private static int nextId;
+
+    
 }
