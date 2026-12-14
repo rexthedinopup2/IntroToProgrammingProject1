@@ -14,10 +14,22 @@ public class Department {
     private static int nextId++;
 
     public static boolean isDepartmentNameValid(String departmentName) {
-        if (departmentName == null) || departmentName.isBlank(){
+        if (departmentName == null || departmentName.isBlank()) {
             return false;
+        } else {
+            return true;
         }
-        return true;
 
+
+    }
+
+    public Department(String departmentName) {
+        if (isDepartmentNameValid(departmentName)) {
+            this.departmentId = departmentId;
+            this.departmentName = departmentName;
+        } else {
+            this.departmentId = null;
+            this.departmentName = null;
+        }
     }
 }
