@@ -16,10 +16,21 @@ public class Student {
     private Address address;
     private Department department;
     private ArrayList<Course> registeredCourses;
-    private static int nextId;
+    private static int nextId = 1;
 
     public enum Gender {
         MALE, FEMALE
+    }
+
+    public boolean registerCourse(Course course) {
+        if (registeredCourses.contains(course)) {
+            return false;
+        } else {
+            registeredCourses.add(course);
+            course.getRegisteredStudents().add(course);
+        }
+        }
+
     }
 
 }
