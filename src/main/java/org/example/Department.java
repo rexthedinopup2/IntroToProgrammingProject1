@@ -6,12 +6,11 @@ import lombok.Setter;
 
 @EqualsAndHashCode
 @Getter
-@Setter
 
 public class Department {
     private String departmentId;
-    private String departmentName;
-    private static int nextId++;
+    @Setter private String departmentName;
+    private static int nextId = 1;
 
     public static boolean isDepartmentNameValid(String departmentName) {
         if (departmentName == null || departmentName.isBlank()) {
