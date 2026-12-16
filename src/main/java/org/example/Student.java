@@ -46,6 +46,25 @@ public class Student {
         return true;
     }
 
+    public String toSimplifiedString() {
+        return studentId + ", " + studentName + ", " + department.getDepartmentName();
+    }
 
-
+    @Override
+    public String toString() {
+        final StringBuilder sb = new StringBuilder("Student{");
+        sb.append("studentId='").append(studentId).append('\'');
+        sb.append(", studentName='").append(studentName).append('\'');
+        sb.append(", gender=").append(gender);
+        sb.append(", address=").append(address);
+        sb.append(", department=").append(department);
+        sb.append(", registeredCourses=").append(registeredCourses);
+        sb.append('}');
+        for (Course course : registeredCourses) {
+            sb.append(", courseId=").append(course.getCourseId());
+            sb.append(", courseName=").append(course.getCourseName());
+            sb.append(", departmentName=").append(course.getDepartment().getDepartmentName());
+        }
+        return sb.toString();
+    }
 }
