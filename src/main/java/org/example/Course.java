@@ -17,5 +17,14 @@ public class Course {
     private Department department;
     private ArrayList<Assignment> assignments;
     private ArrayList<Student> registeredStudents;
-    private static int nextId;
+    private static int nextId = 1;
+
+    public boolean isAssignmentWeightValid() {
+        double sum = 0;
+
+        for (Assignment assignment : assignments) {
+            sum += assignment.getWeight();
+        }
+        return Math.abs(sum - 100) < 0.01;
+    }
 }
