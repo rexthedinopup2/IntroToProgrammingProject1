@@ -25,6 +25,6 @@ public class Course {
         for (Assignment assignment : assignments) {
             sum += assignment.getWeight();
         }
-        return Math.abs(sum - 100) < 0.01;
+        return sum == 100;
     }
 }
