@@ -29,6 +29,21 @@ public class Assignment {
     public void generateRandomScore() {
         Random random = new Random();
 
+        int score = 0;
+        for (int i = 0; i < scores.size(); i++) {
+            int num = random.nextInt(11);
+            score = 0;
+
+            switch (num) {
+                case 0 -> score = random.nextInt(60);
+                case 1 -> score = random.nextInt(60, 70);
+                case 2 -> score = random.nextInt(60, 70);
+                case 3, 4 -> score = random.nextInt(70, 80);
+                case 5, 6, 7, 8 -> score = random.nextInt(80, 90);
+                case 9, 10 -> score = random.nextInt(90, 100);
+            }
+        }
+
     }
 
     @Override
