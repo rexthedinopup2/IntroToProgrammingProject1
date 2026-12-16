@@ -27,10 +27,25 @@ public class Student {
             return false;
         } else {
             registeredCourses.add(course);
-            course.getRegisteredStudents().add(course);
+            course.getRegisteredStudents().add(this);
         }
+        for (Assignment assignment : course.getAssignments()) {
+            assignment.getScores().add(null);
         }
+        return true;
 
     }
+
+    public boolean dropCourse(Course course) {
+        if (!registeredCourses.contains(course)) {
+            return false;
+        }
+        registeredCourses.remove(course);
+        course.getRegisteredStudents().remove(this);
+
+        return true;
+    }
+
+
 
 }
