@@ -47,7 +47,7 @@ public class Course {
         for (int i = 0; i < assignments.size(); i++) {
             double sum = 0;
             for (Assignment assignment : assignments) {
-                int scores = assignment.getScores().get(i);
+                Integer scores = assignment.getScores().get(i);
                 if (null != scores) {
                     sum += scores * assignment.getWeight() / 100;
                 }
