@@ -109,13 +109,18 @@ public class Course {
 
     @Override
     public String toString() {
+        String students = "";
+        for (Student student : registeredStudents) {
+            students += student.getStudentName() + "," + student.getStudentId() + "," + student.getDepartment().getDepartmentName();
+        }
+
         final StringBuilder sb = new StringBuilder("Course{");
         sb.append("courseId='").append(courseId).append('\'');
         sb.append(", courseName='").append(courseName).append('\'');
         sb.append(", credits=").append(credits);
         sb.append(", department=").append(department);
         sb.append(", assignments=").append(assignments);
-        sb.append(", registeredStudents=").append(registeredStudents);
+        sb.append(", registeredStudents=").append(students);
         sb.append(", assignmentweightvalidity=").append(isAssignmentWeightValid());
         sb.append('}');
         return sb.toString();
