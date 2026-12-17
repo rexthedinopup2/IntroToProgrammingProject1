@@ -6,6 +6,8 @@ import lombok.Setter;
 
 import javax.lang.model.type.ArrayType;
 import java.util.ArrayList;
+import java.util.Random;
+
 @EqualsAndHashCode
 @Getter
 @Setter
@@ -39,4 +41,44 @@ public class Course {
         }
         return true;
     }
+
+    public int[] calcStudentsAverage() {
+        int[] avgs = new int[assignments.size()];
+        for (int i = 0; i < assignments.size(); i++) {
+            double sum = 0;
+            for (Assignment assignment : assignments) {
+                int scores = assignment.getScores().get(i);
+                if (null != scores) {
+                    sum += scores * assignment.getWeight() / 100;
+                }
+            }
+            avgs[i] = (int) (Math.round(sum));
+        }
+        return avgs;
+    }
+
+    public boolean addAssignment(String assignmentName, double weight) {
+        Assignment assignment = new Assignment();
+
+        for (Student student : registeredStudents) {
+            assignment.getScores().add(null);
+        }
+        assignments.add(assignment);
+        return true;
+    }
+
+    public void generateScores() {
+        Random random  = new Random();
+
+        for (Assignment assignment : assignments) {
+            for(int i = 0; i < registeredStudents.size(); i++){
+                assignment.getScores().set(i, random.nextInt(100));
+            }
+        }
+        int[] avgs =  calcStudentsAverage();
+        for (int i = 0; i < avgs.length; i++) {
+            
+        }
+    }
+
 }
