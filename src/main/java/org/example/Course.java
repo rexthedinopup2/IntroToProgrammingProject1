@@ -105,6 +105,19 @@ public class Course {
 
     public String toSimplifiedString() {
         return "Course id:" + courseId + "\n Course Name:" + courseName + "\n Credits:" + credits + "\n Department:" + department.getDepartmentName();
+    }
 
+    @Override
+    public String toString() {
+        final StringBuilder sb = new StringBuilder("Course{");
+        sb.append("courseId='").append(courseId).append('\'');
+        sb.append(", courseName='").append(courseName).append('\'');
+        sb.append(", credits=").append(credits);
+        sb.append(", department=").append(department);
+        sb.append(", assignments=").append(assignments);
+        sb.append(", registeredStudents=").append(registeredStudents);
+        sb.append(", assignmentweightvalidity=").append(isAssignmentWeightValid());
+        sb.append('}');
+        return sb.toString();
     }
 }
