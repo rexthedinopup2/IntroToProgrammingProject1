@@ -3,8 +3,6 @@ package org.example;
 import lombok.EqualsAndHashCode;
 import lombok.Getter;
 import lombok.Setter;
-
-import javax.lang.model.type.ArrayType;
 import java.util.ArrayList;
 import java.util.Random;
 
@@ -104,7 +102,10 @@ public class Course {
     }
 
     public String toSimplifiedString() {
-        return "Course id:" + courseId + "\n Course Name:" + courseName + "\n Credits:" + credits + "\n Department:" + department.getDepartmentName();
+      Student student = new Student();
+      student.toSimplifiedString();
+
+      return student.toString();
     }
 
     @Override
