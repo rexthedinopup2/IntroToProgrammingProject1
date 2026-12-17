@@ -77,12 +77,29 @@ public class Course {
         }
         int[] avgs = calcStudentsAverage();
         }
-    }
 
     public void displayScores() {
-    StringBuilder sb = new StringBuilder();
+        System.out.println("Course: " + courseName + "(" + courseId + ")");
+        System.out.printf("%25s", " ");
+        for (Assignment assignment : assignments) {
+            System.out.printf("%15s", assignment.getAssignmentName());
+        }
+        System.out.printf("%15s%n", "Final");
 
+        for(Student student : registeredStudents){
+            System.out.printf("%15s%n", student.getStudentName());
 
+            for(Assignment assignment : assignments){
+                System.out.printf("%15s" , assignment.getScores());
+                System.out.printf("%15s", assignment.getWeight());
+            }
+            System.out.printf("%15s%n", calcStudentsAverage());
+        }
+        System.out.printf("%25s%n", "Average");
+        for(Assignment assignment : assignments){
+            System.out.printf("%15d", assignment.calcAssignmentAvg());
+        }
+        System.out.println();
 
-
+    }
 }
