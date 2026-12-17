@@ -103,9 +103,7 @@ public class Course {
 
     public String toSimplifiedString() {
       Student student = new Student();
-      student.toSimplifiedString();
-
-      return student.toString();
+      return student.toSimplifiedString();
     }
 
     @Override
