@@ -75,10 +75,14 @@ public class Course {
                 assignment.getScores().set(i, random.nextInt(100));
             }
         }
-        int[] avgs =  calcStudentsAverage();
-        for (int i = 0; i < avgs.length; i++) {
-            
+        int[] avgs = calcStudentsAverage();
         }
     }
+
+    public void displayScores() {
+    StringBuilder sb = new StringBuilder();
+
+
+
 
 }
