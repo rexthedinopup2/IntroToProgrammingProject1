@@ -102,4 +102,9 @@ public class Course {
         System.out.println();
 
     }
+
+    public String toSimplifiedString() {
+        return "Course id:" + courseId + "\n Course Name:" + courseName + "\n Credits:" + credits + "\n Department:" + department.getDepartmentName();
+
+    }
 }
