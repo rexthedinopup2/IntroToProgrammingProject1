@@ -1,5 +1,7 @@
 import org.example.Address;
+import org.example.Course;
 import org.example.Department;
+import org.example.Student;
 import org.junit.jupiter.api.Assertions;
 import org.junit.jupiter.api.Test;
 
@@ -17,8 +19,8 @@ public class ProjectTest {
         boolean result2 = Address.isPostalCodeValid(input2);
         Assertions.assertEquals(expResult2, result2);
 
-        String input3 = "F3A1B2";
-        boolean expResult3 = true;
+        String input3 = "FFA1B2";
+        boolean expResult3 = false;
         boolean result3 = Address.isPostalCodeValid(input3);
         Assertions.assertEquals(expResult3, result3);
 
@@ -31,6 +33,16 @@ public class ProjectTest {
         boolean expResult5 = true;
         boolean result5 = Department.isDepartmentNameValid(input5);
         Assertions.assertEquals(expResult5, result5);
+
+        String input6 = "Department3";
+        boolean expResult6 = false;
+        boolean result6 = Department.isDepartmentNameValid(input6);
+        Assertions.assertEquals(expResult6, result6);
+
+
+
+
+
 
     }
 }
