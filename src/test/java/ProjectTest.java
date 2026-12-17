@@ -39,6 +39,11 @@ public class ProjectTest {
         boolean result6 = Department.isDepartmentNameValid(input6);
         Assertions.assertEquals(expResult6, result6);
 
+        String input7 = "Department4";
+        boolean expResult7 = false;
+        boolean result7 = Department.isDepartmentNameValid(input7);
+        Assertions.assertEquals(expResult7, result7);
+
 
 
 
